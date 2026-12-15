@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>System Information</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f3f6fb;
+      color: #172033;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    main { width: min(1100px, calc(100% - 32px)); margin: 40px auto; }
+    header { margin-bottom: 28px; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+    h2 { margin: 0 0 18px; font-size: 1.15rem; }
+    p { margin: 0; }
+    .subtle { color: #657189; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .card, section { background: #fff; border: 1px solid #e1e7f0; border-radius: 14px; box-shadow: 0 5px 18px #1720330b; }
+    .card { padding: 20px; }
+    .label { color: #657189; font-size: .9rem; font-weight: 600; }
+    .value { display: block; margin: 12px 0 5px; font-size: 2rem; font-weight: 750; letter-spacing: -.04em; }
+    section { margin-top: 20px; padding: 22px; overflow: hidden; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid #e8edf4; white-space: nowrap; }
+    th { color: #657189; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .login-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .login-list li { padding: 12px 14px; border-radius: 8px; background: #f3f6fb; overflow-wrap: anywhere; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .88rem; }
+    footer { margin-top: 20px; text-align: right; font-size: .85rem; }
+    @media (prefers-color-scheme: dark) {
+      :root { background: #101725; color: #e8edf7; }
+      .subtle, .label, th { color: #aab6cb; }
+      .card, section { background: #192437; border-color: #2b3a52; box-shadow: none; }
+      th, td { border-color: #2b3a52; }
+      .login-list li { background: #101725; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>System Information</h1><p class="subtle">Host: server1.yellowtail.tech</p></header>
+    <div class="grid" aria-label="System metrics">
+      <article class="card"><span class="label">CPU usage</span><strong class="value">6.1%</strong><p class="subtle">Measured over a 1-second sample</p></article>
+      <article class="card"><span class="label">Memory usage</span><strong class="value">94.5%</strong><p class="subtle">1.45 GiB of 1.54 GiB used</p></article>
+      <article class="card"><span class="label">Disk space (/)</span><strong class="value">34%</strong><p class="subtle">5.5G of 17G used; 11G available</p></article>
+      <article class="card"><span class="label">Uptime</span><strong class="value">22h 18m</strong><p class="subtle">Since the last boot</p></article>
+    </div>
+    <section aria-labelledby="filesystems-heading">
+      <h2 id="filesystems-heading">Filesystems above 30% usage</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mount point</th><th>Type</th><th>Usage</th><th>Used</th><th>Available</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td>/</td><td>xfs</td><td>34%</td><td>5.5G</td><td>11G</td><td>17G</td></tr>
+            <tr><td>/boot</td><td>xfs</td><td>34%</td><td>323M</td><td>638M</td><td>960M</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="logins-heading">
+      <h2 id="logins-heading">Four most recent login sessions</h2>
+      <ol class="login-list">
+        <li><code>root     pts/0        192.168.1.175    Tue Dec 15 17:06:18 2026   still logged in</code></li>
+        <li><code>root     pts/0        192.168.1.175    Mon Dec 14 19:18:12 2026 - Tue Dec 15 09:07:55 2026  (13:49)</code></li>
+        <li><code>root     pts/0        192.168.1.175    Mon Dec 14 18:49:14 2026 - Mon Dec 14 19:16:48 2026  (00:27)</code></li>
+        <li><code>root     tty1                          Mon Dec 14 18:49:02 2026 - down                      (00:27)</code></li>
+      </ol>
+    </section>
+    <section aria-labelledby="accounts-heading">
+      <h2 id="accounts-heading">Recent account logins</h2>
+      <p class="subtle">Latest login per account, from lastlog; repeated sessions for the same account are not listed.</p>
+      <ol class="login-list">
+        <li><code>lsamson | pts/0 | not recorded | Tue Dec 15 17:26:13 -0500 2026</code></li>
+        <li><code>root | pts/0 | 192.168.1.175 | Tue Dec 15 17:06:18 -0500 2026</code></li>
+        <li><code>david | pts/1 | not recorded | Wed Nov  4 19:52:43 -0500 2026</code></li>
+        <li><code>paul | pts/0 | not recorded | Wed Oct 28 20:45:04 -0400 2026</code></li>
+      </ol>
+    </section><footer class="subtle">Generated 2026-12-15 17:36:38 EST</footer>
+  </main>
+</body>
+</html>
