@@ -67,3 +67,49 @@ sudo python3 useradd.py --dry-run
 
 If password setup fails after `useradd` has created the account, the script
 reports the issue; set the password with `sudo passwd USERNAME`.
+
+## Deploy an EC2 instance with Terraform
+
+The `ec2.tf` configuration launches the latest Amazon Linux 2023 x86_64 AMI in
+the default VPC for the selected AWS region. It uses a `t3.micro` instance by
+default, an encrypted 8 GiB `gp3` root volume, and an instance role for AWS
+Systems Manager Session Manager. SSH is closed unless you explicitly configure
+both an existing EC2 key pair and an administrator CIDR.
+
+Install Terraform and configure AWS credentials with permissions to manage EC2,
+VPC security groups, IAM roles and instance profiles, and Systems Manager
+instance policies. From this directory, review the plan before applying:
+
+```bash
+terraform init
+terraform plan
+terraform apply
+```
+
+For SSH access, set `key_name` and `ssh_cidr` in a `terraform.tfvars` file (use
+your own public IP with a `/32` mask), or pass them on the command line:
+
+```bash
+terraform plan \
+  -var='key_name=my-existing-key-pair' \
+  -var='ssh_cidr=203.0.113.10/32'
+```
+
+Pass the same `-var` options to `terraform apply`, or save them in
+`terraform.tfvars`. The `.gitignore` excludes variable files and Terraform
+state because they may contain environment details or sensitive values.
+
+The default connection method is Session Manager. After applying, use the
+`ssm_start_session_command` output to connect. The caller needs permission to
+start SSM sessions and the instance must be able to reach Systems Manager.
+
+This configuration assumes the selected region has a default VPC and at least
+one subnet. AWS charges for running resources; when finished, remove the
+instance and related resources with:
+
+```bash
+terraform destroy
+```
+
+Keep Terraform state files and any `terraform.tfvars` containing environment
+details private; do not commit them to source control.
